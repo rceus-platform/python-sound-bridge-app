@@ -1,15 +1,29 @@
+from flask import Flask
 
-import os
-import sys
+from config.settings import settings
+from sound_bridge.api.auth_spotify import spotify_auth_bp
+from sound_bridge.api.health import health_bp
+from sound_bridge.api.spotify_liked_songs import spotify_liked_bp
+from sound_bridge.api.sync import sync_bp
+from sound_bridge.api.users import users_bp
 
-if os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")) not in sys.path:
-    sys.path.insert(
-        0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-    )
 
-def main():
-    print("Application started.")
+def create_app():
+    app = Flask(__name__)
+
+    app.config["DEBUG"] = settings.DEBUG
+    app.config["SECRET_KEY"] = settings.SECRET_KEY
+
+    app.register_blueprint(health_bp)
+    app.register_blueprint(users_bp)
+    app.register_blueprint(spotify_auth_bp)
+    app.register_blueprint(sync_bp)
+    app.register_blueprint(spotify_liked_bp)
+
+    return app
+
 
 if __name__ == "__main__":
-    main()
-    print("Execution completed.")
+    app = create_app()
+    app.run(host="0.0.0.0", port=3000)
+correct

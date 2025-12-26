@@ -1,2 +1,37 @@
-pytest 
-requests 
+# ---------------------------
+# Core Web Framework
+# ---------------------------
+Flask==3.0.0
+
+# ---------------------------
+# Redis (cache, rate limiting, broker)
+# ---------------------------
+redis==5.0.1
+
+# ---------------------------
+# Async / Background Jobs
+# ---------------------------
+celery==5.3.6
+
+# ---------------------------
+# HTTP Client (Spotify / Apple APIs)
+# ---------------------------
+requests==2.31.0
+
+# ---------------------------
+# Auth / Security
+# ---------------------------
+python-dotenv==1.0.1        # env file support
+PyJWT==2.8.0                # JWT (Apple Music)
+cryptography==41.0.7        # required by JWT
+
+# ---------------------------
+# Utilities
+# ---------------------------
+python-dateutil==2.8.2
+uuid6==2024.1.12            # clean UUID generation
+
+# ---------------------------
+# Development / Testing
+# ---------------------------
+pytest==7.4.4
